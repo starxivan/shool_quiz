@@ -21,7 +21,7 @@ void Num(int a[])
         }
         
     }
-    printf("%d %d\n",max,maxnum);
+    printf("%d\n%d\n",max,maxnum);
 }
 int main()
 {
