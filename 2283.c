@@ -1,47 +1,27 @@
 #include<stdio.h>
-void sort(int **p,int n);
 #include<stdlib.h>
 int cmp(const void* p,const void* q)
 {
-    int *a=(int *)p;
-    int *b=(int *)q;
-    return (*a-*b);
+    int* a=(int *)p;
+    int* b=(int *)q;
+    return *a-*b;
 }
 void main()
 {
-    int n,num[100];
-    int i;
+    int n;
     while(scanf("%d",&n)!=EOF)
     {
-    if(n==0)break;
-    for(i=0;i<n;i++)
-    {
-        scanf("%d",&num[i]);
-        
-    }//此时i指向的就是尾数后一个
-    int len=i,tmp;
-    for(int i=0;i<len;i++)
-    {
-        for(int j=0;j+1<len;j++)
+        if(n==0)break;
+        int num[100];
+        for(int i=0;i<n;i++)
         {
-            if(num[j]>num[j+1])
-            {
-                tmp=num[j];
-                num[j]=num[j+1];
-                num[j+1]=tmp;
-            }
+            scanf("%d",&num[i]);
         }
-    }
-    for(int i=0;i<len;i++)
-    {
-        if(i==0){
-        printf("%d",num[i]);
-        }else
+        qsort(num,n,sizeof(int),cmp);
+        for(int i=0;i<n;i++)
         {
-            printf(" %d",num[i]);
+            printf("%d ",num[i]);
         }
+        printf("\n");
     }
-    printf("\n");
-    }
-
 }
